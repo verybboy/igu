@@ -1,0 +1,14 @@
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\bin\Debug\EnlaceSIN_INotifyPropertyChanged.exe.config
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\bin\Debug\EnlaceSIN_INotifyPropertyChanged.exe
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\bin\Debug\EnlaceSIN_INotifyPropertyChanged.pdb
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\EnlaceSIN_INotifyPropertyChanged.csproj.AssemblyReference.cache
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\MainWindow.baml
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\MainWindow.g.cs
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\App.g.cs
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\EnlaceSIN_INotifyPropertyChanged_MarkupCompile.cache
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\EnlaceSIN_INotifyPropertyChanged.g.resources
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\EnlaceSIN_INotifyPropertyChanged.Properties.Resources.resources
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\EnlaceSIN_INotifyPropertyChanged.csproj.GenerateResource.cache
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\EnlaceSIN_INotifyPropertyChanged.csproj.CoreCompileInputs.cache
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\EnlaceSIN_INotifyPropertyChanged.exe
+C:\Users\i0910938\repos\igu\Tablas y Enlaces\EnlaceSIN_INotifyPropertyChanged\obj\Debug\EnlaceSIN_INotifyPropertyChanged.pdb

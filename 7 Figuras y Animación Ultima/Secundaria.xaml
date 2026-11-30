@@ -1,0 +1,46 @@
+﻿<Window x:Class="WpfApplication1.Secundaria"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Secundaria" Height="300" Width="300">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <ListView Name="tabla" Margin="10"
+                  Grid.ColumnSpan="5" 
+                  SelectionChanged="tabla_SelectionChanged">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="TIPO"
+                       DisplayMemberBinding="{Binding tipo}" />
+                    <GridViewColumn Header="X"
+                       DisplayMemberBinding="{Binding x}" />
+                    <GridViewColumn Header="Y"
+                       DisplayMemberBinding="{Binding y}" />
+                </GridView>
+            </ListView.View>
+
+        </ListView>
+        <TextBox Name="cajax" Margin="10" Grid.Row="1"
+                 Text="{Binding Path=x}" />
+        <TextBox Name="cajay" Margin="10" Grid.Row="1" Grid.Column="1"
+                 Text="{Binding Path=y}"/>
+        
+        <Button Name="botonmodif" Content="Modificar" Margin="10" Grid.Row="1" Grid.Column="2"
+                Click="Modif_Button_Click" IsEnabled="False"
+                />
+        <Button Content="Crear" Margin="10" Grid.Row="1" Grid.Column="3"
+                Click="Crear_Button_Click"/>
+        <Button Name="botonborrar" Content="Borrar" Margin="10" Grid.Row="1" Grid.Column="4"
+                IsEnabled="False" Click="Borrar_Button_Click"/>
+
+    </Grid>
+</Window>

@@ -1,0 +1,14 @@
+El archivo "Tablas y Enlaces.rar" contiene dos proyectos WPF muy similares.
+Ambos son una variación de la primera parte de la práctica correspondiente a la Sesión 4.
+Consisten en una tabla de la clase ListView que muestra los datos de los objetos de la clase "Amigo" que se van añadiendo a la misma a partir de los datos introducidos en los TextBox superiores.
+Además, en ambos casos, se ha implementado una funcionalidad de modificación del campo "Edad" que se realiza cada vez que se selecciona un elemento.
+El valor del campo "Edad" del elemento seleccionado es además el que se muestra en la etiqueta de la parte inferior.
+El código de los dos proyectos es idéntico salvo en lo que se refiere a la clase "Amigo":
+	- En el proyecto llamado EnlaceSIN_INotifyPropertyChanged, la clase Amigo no implementa 
+	  la interfaz INotifyPropertyChanged. Por tanto, las modificaciones de sus propiedades 
+	  no se reflejan en la tabla.
+	- En el proyecto EnlaceTabla, sin embargo, la clase "Amigo" sí implementa la interfaz INotifyPropertyChanged
+	  por lo que vemos que las modificaciones que se realizan en el campo Edad sí tienen un reflejo inmediato 
+	  en la tabla.
+
+En ambos casos, podemos comprobar que los datos se modifican, puesto que la etiqueta de la parte de abajo va mostrando los valores de la Edad según se van seleccionando las filas, pero para que esas modificaciones se reflejen en la tabla es necesario que se haya implementado la interfaz INotifyPropertyChanged.
