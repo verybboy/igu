@@ -1,0 +1,8 @@
+# Archivos locales de Visual Studio
+.vs/
+*.suo
+*.user
+
+# Resultados de compilacion y archivos intermedios
+[Bb]in/
+[Oo]bj/

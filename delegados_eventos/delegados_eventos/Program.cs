@@ -3,6 +3,8 @@
 //---------------------------------------
 //SOLUCIÓN 2 pág. 8
 
+using System;
+
 namespace ClasesAcopladas
 {
     delegate void Aviso(int x); //Delegado

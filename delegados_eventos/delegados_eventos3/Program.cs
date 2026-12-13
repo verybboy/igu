@@ -3,6 +3,8 @@
 //---------------------------------------
 //SOLUCIÓN 3 pág. 15 MODIFICADO POR GUILLERMO
 
+using System;
+
 namespace ClasesAcopladas
 {
     delegate void Aviso(object sender, ProcesandoEventArgs e); //Delegado
@@ -60,7 +62,7 @@ namespace ClasesAcopladas
 
         void OnProcesando(int dato) //Método NUEVO
         {
-            //ProcesandoEventArgs e = new ProcesandoEventArgs(dato);
+            ProcesandoEventArgs e = new ProcesandoEventArgs(dato);
             if (aviso != null)
                 aviso(this, e);
         }
