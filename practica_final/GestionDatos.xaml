@@ -50,9 +50,9 @@
             <Button Content="Eliminar" Click="EliminarHoja_Click"/>
         </StackPanel>
         <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
-            <Button Content="Añadir"/>
-            <Button Content="Modificar"/>
-            <Button Content="Eliminar"/>
+            <Button Content="Añadir" Click="AñadirPunto_Click"/>
+            <Button Content="Modificar" Click="ModificarPunto_Click"/>
+            <Button Content="Eliminar" Click="EliminarPunto_Click"/>
         </StackPanel>
     </Grid>
 </Window>
