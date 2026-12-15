@@ -27,6 +27,9 @@ namespace practica_final
     {
         private GestionDatos cd = null; //Miembro de la clase ¿o atributo de clase?
         ObservableCollection<Hoja> listaHojas = new ObservableCollection<Hoja>();
+        private bool mostrarBarras = false;
+        private Color colorPolilinea = Colors.Orange;
+        private Color colorBarras = Colors.SteelBlue;
 
         Hoja hojaSeleccionada = null; //Sirve para suscribir la ventana principal al evento de selección de la ventana de gestión de datos
 
@@ -93,7 +96,9 @@ namespace practica_final
                 }
             }
 
-            DibujarPolilinea();
+            //DibujarPolilinea();
+            //DibujarBarras();
+            DibujarGrafica();
         }
 
         //Función para dibujar la polilinea
@@ -118,7 +123,7 @@ namespace practica_final
 
             //Creación de la polilinea
             Polyline polilinea = new Polyline();
-            polilinea.Stroke = Brushes.Orange;
+            polilinea.Stroke = new SolidColorBrush(colorPolilinea);
 
             //Añadir lo puntos de la hojaSeleccionada a la polilinea
             foreach (Punto p in hojaSeleccionada.Puntos)
@@ -142,7 +147,7 @@ namespace practica_final
             lienzo.Children.Add(polilinea);
         }
 
-        private void (object sender, NotifyCollectionChangedEventArgs e) //Esto es la funcion que vamos a suscribir al evento
+        private void Puntos_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e) //Esto es la funcion que vamos a suscribir al evento
         {
             if (e.OldItems != null)
             {
@@ -160,11 +165,122 @@ namespace practica_final
                 }
             }
 
-            DibujarPolilinea();
+            //DibujarPolilinea();
+            //DibujarBarras();
+            DibujarGrafica();
         }
-        private void Punto_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void Punto_PropertyChanged(object sender, PropertyChangedEventArgs e) //Función que se lanza cada vez que se cambia una propiedad
         {
-            DibujarPolilinea();
+            //DibujarPolilinea();
+            //DibujarBarras();
+            DibujarGrafica();
+        }
+
+        private void DibujarBarras()
+        {
+            lienzo.Children.Clear();
+
+            if (hojaSeleccionada == null || hojaSeleccionada.Puntos.Count == 0)
+            {
+                return;
+            }
+
+            double xmin = hojaSeleccionada.Puntos.Min(p => p.X);
+            double xmax = hojaSeleccionada.Puntos.Max(p => p.X);
+
+            double ymin = Math.Min(0, hojaSeleccionada.Puntos.Min(p => p.Y));
+            double ymax = Math.Max(0, hojaSeleccionada.Puntos.Max(p => p.Y));
+
+            double ancho = lienzo.ActualWidth;
+            double alto = lienzo.ActualHeight;
+
+            double anchoBarra = ancho / hojaSeleccionada.Puntos.Count / 2;
+
+            double yCero;
+
+            if (ymax == ymin)
+                yCero = alto / 2;
+            else
+                yCero = (ymax - 0) / (ymax - ymin) * alto;
+
+            foreach (Punto p in hojaSeleccionada.Puntos)
+            {
+                double xp, yp;
+
+                if (xmax == xmin)
+                    xp = ancho / 2;
+                else
+                    xp = anchoBarra / 2 +
+                        (p.X - xmin) / (xmax - xmin) *
+                        (ancho - anchoBarra);
+
+                if (ymax == ymin)
+                    yp = alto / 2;
+                else
+                    yp = (ymax - p.Y) / (ymax - ymin) * alto;
+
+                Rectangle barra = new Rectangle();
+
+                barra.Width = anchoBarra;
+                barra.Height = Math.Abs(yCero - yp);
+                barra.Fill = new SolidColorBrush(colorBarras);
+
+                Canvas.SetLeft(barra, xp - anchoBarra / 2);
+                Canvas.SetTop(barra, Math.Min(yCero, yp));
+
+                lienzo.Children.Add(barra);
+            }   
+        }
+
+        private void DibujarGrafica()
+        {
+            if (mostrarBarras)
+            {
+                DibujarBarras();
+            }
+            else
+            {
+                DibujarPolilinea();
+            }
+        }
+
+        private void Polilinea_Click(object sender, RoutedEventArgs e)
+        {
+            mostrarBarras = false;
+
+            DibujarGrafica();
+        }
+
+        private void Barras_Click(object sender, RoutedEventArgs e)
+        {
+            mostrarBarras = true;
+
+            DibujarGrafica();
+        }
+
+        private void Colores_Click(object sender, RoutedEventArgs e)
+        {
+            ConfiguracionColores cdColores = new ConfiguracionColores();
+
+            cdColores.Owner = this;
+
+            cdColores.ColorPolilinea = colorPolilinea;
+            cdColores.ColorBarras = colorBarras;
+
+            cdColores.ShowDialog();
+
+            if (cdColores.DialogResult == true)
+            {
+                colorPolilinea = cdColores.ColorPolilinea;
+                colorBarras = cdColores.ColorBarras;
+
+                DibujarGrafica();
+            }
+        }
+
+        private void lienzo_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            DibujarGrafica();
         }
     }
 }

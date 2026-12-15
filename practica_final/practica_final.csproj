@@ -55,11 +55,18 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="ConfiguracionColores.xaml.cs">
+      <DependentUpon>ConfiguracionColores.xaml</DependentUpon>
+    </Compile>
     <Compile Include="GestionDatos.xaml.cs">
       <DependentUpon>GestionDatos.xaml</DependentUpon>
     </Compile>
     <Compile Include="Hoja.cs" />
     <Compile Include="Punto.cs" />
+    <Page Include="ConfiguracionColores.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="GestionDatos.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

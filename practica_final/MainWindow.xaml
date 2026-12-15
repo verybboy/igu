@@ -19,13 +19,13 @@
                 <MenuItem Header="Gestionar hojas" Click="GestionarHojas_Click"/>
             </MenuItem>
             <MenuItem Header="Gráficas">
-                <MenuItem Header="Polilíneas"/>
-                <MenuItem Header="Barras"/>
+                <MenuItem Header="Polilíneas" Click="Polilinea_Click"/>
+                <MenuItem Header="Barras" Click="Barras_Click"/>
             </MenuItem>
             <MenuItem Header="Configuración">
-                <MenuItem Header="Colores"/>
+                <MenuItem Header="Colores" Click="Colores_Click"/>
             </MenuItem>
         </Menu>
-        <Canvas Name="lienzo" Grid.Row="1"></Canvas>
+        <Canvas Name="lienzo" Grid.Row="1" SizeChanged="lienzo_SizeChanged"></Canvas>
     </Grid>
 </Window>
