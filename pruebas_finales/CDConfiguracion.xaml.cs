@@ -33,7 +33,23 @@ namespace pruebas_finales
             Velocidad = velocidad;
             sliderVelocidad.Value = (double)Velocidad;
             etiquetaVelocidad.Content = Velocidad.ToString();
-            etiquetaValorSlider.Content = Velocidad.ToString();
+            //etiquetaValorSlider.Content = Velocidad.ToString();
+            etiquetaValorSlider.Content = sliderVelocidad.Value.ToString();
+
+            if (Velocidad == 0)
+            {
+                botonParar.IsEnabled = false;
+                botonAplicar.IsEnabled = false;
+                sliderVelocidad.IsEnabled = false;
+                botonReanudar.IsEnabled = true;
+            }
+            else
+            {
+                botonParar.IsEnabled = true;
+                botonAplicar.IsEnabled = true;
+                sliderVelocidad.IsEnabled = true;
+                botonReanudar.IsEnabled = false;
+            }
         }
 
         public class VelociodadArg : EventArgs

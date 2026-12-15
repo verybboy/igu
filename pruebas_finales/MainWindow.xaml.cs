@@ -28,7 +28,6 @@ namespace pruebas_finales
         ObservableCollection<Archivo> coleccionArchivos = new ObservableCollection<Archivo>();
         //Practica Cuadro Dialogo No Modal
         private CDConfiguracion cd = null;
-        private CDConfiguracion cd_Estado = null;
         public int velocidad = 1;
         //Evento cancelar
         public Boolean cancelar = false;
@@ -190,7 +189,7 @@ namespace pruebas_finales
             {
                 cd = new CDConfiguracion(velocidad);
                 cd.Owner = this;
-                //cd.Closed += Cd_Closed;
+                cd.Closed += Cd_Closed;
                 cd.eventoVelocidad += cambiarVelocidad;
                 cd.eventoCancelar += cancelarDescarga;
                 cd.Show();
