@@ -80,7 +80,7 @@ namespace practica_final
 
                 foreach (Punto p in hojaSeleccionada.Puntos)
                 {
-                    p.PropertyChanged += Punto_PropertyChanged;
+                    p.PropertyChanged -= Punto_PropertyChanged;
                 }
             }
 
@@ -92,7 +92,7 @@ namespace practica_final
 
                 foreach (Punto p in hojaSeleccionada.Puntos)
                 {
-                    p.PropertyChanged -= Punto_PropertyChanged;
+                    p.PropertyChanged += Punto_PropertyChanged;
                 }
             }
 
